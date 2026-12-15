@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vprašalnik za nove stranke · Matevž Petavar</title>
+<meta name="description" content="Kratek vprašalnik pred prvim treningom z Matevžem Petavarjem, osebnim trenerjem.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f5f2; --card:#ffffff; --ink:#151514; --muted:#6f6d67; --line:#e3e1db;
+  --accent:#151514; --gold:#c8963e; --soft:#ecebe6; --err:#b3261e;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:680px;margin:0 auto;padding:0 20px}
+.bar{position:sticky;top:0;z-index:5;height:3px;background:var(--line)}
+.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .35s ease}
+
+header.hero{padding:56px 0 28px}
+.mono{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border:1px solid var(--ink);border-radius:50%;font:600 15px Fraunces,serif;letter-spacing:.5px}
+.eyebrow{margin:22px 0 6px;font-size:12px;letter-spacing:2.4px;text-transform:uppercase;color:var(--muted)}
+h1{font:400 40px/1.1 Fraunces,serif;margin:0 0 14px;letter-spacing:-.5px}
+.lead{color:var(--muted);margin:0;max-width:520px}
+.meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px;font-size:13px;color:var(--muted)}
+.meta span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gold);margin-right:8px;vertical-align:middle}
+
+section.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px 24px;margin:0 0 16px}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin:0 0 4px}
+.num{font:600 13px Inter;color:var(--gold);letter-spacing:1px}
+h2{font:400 24px/1.2 Fraunces,serif;margin:0}
+.sec-sub{color:var(--muted);font-size:14px;margin:4px 0 18px}
+
+.q{margin:20px 0 0}
+.q:first-of-type{margin-top:8px}
+label.t,.t{display:block;font-weight:500;margin-bottom:8px}
+.t small{font-weight:400;color:var(--muted)}
+.req{color:var(--gold)}
+input[type=text],input[type=email],input[type=tel],input[type=number],textarea,select{
+  width:100%;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:13px 14px;outline:none;transition:border .2s,background .2s}
+textarea{min-height:92px;resize:vertical}
+input:focus,textarea:focus,select:focus{border-color:var(--ink);background:#fff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips label{cursor:pointer;user-select:none;padding:9px 15px;border:1px solid var(--line);border-radius:999px;font-size:14.5px;background:var(--bg);transition:all .15s}
+.chips label:hover{border-color:var(--muted)}
+.chips input:checked+label{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chips input:focus-visible+label{outline:2px solid var(--gold);outline-offset:2px}
+
+.yn{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px 0;border-top:1px solid var(--soft)}
+.yn:first-of-type{border-top:0}
+.yn p{margin:0;font-size:15px}
+.yn .chips{flex-shrink:0;flex-wrap:nowrap}
+.yn .chips label{padding:7px 14px}
+.hidden{display:none}
+
+.scale{display:flex;gap:6px}
+.scale input{position:absolute;opacity:0}
+.scale label{flex:1;text-align:center;padding:10px 0;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-size:14px;background:var(--bg)}
+.scale input:checked+label{background:var(--ink);color:#fff;border-color:var(--ink)}
+.scale-ends{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:6px}
+
+.consent{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--muted)}
+.consent input{margin-top:3px;width:18px;height:18px;accent-color:var(--ink);flex-shrink:0}
+
+button.send{width:100%;margin:8px 0 0;padding:17px;border:0;border-radius:14px;background:var(--ink);color:#fff;font:600 16px Inter;cursor:pointer;letter-spacing:.3px;transition:transform .1s,opacity .2s}
+button.send:hover{opacity:.9}
+button.send:active{transform:scale(.99)}
+button.send[disabled]{opacity:.5;cursor:wait}
+.err{color:var(--err);font-size:14px;margin-top:10px;min-height:1px}
+.invalid{border-color:var(--err)!important}
+.hp{position:absolute;left:-9999px}
+
+.done{text-align:center;padding:48px 24px}
+.done h2{font-size:30px;margin:18px 0 10px}
+.done p{color:var(--muted);margin:0 auto;max-width:420px}
+
+footer{padding:28px 0 56px;text-align:center;color:var(--muted);font-size:13px}
+.sig{font:400 26px Fraunces,serif;color:var(--ink);margin-bottom:2px}
+.role{letter-spacing:2px;text-transform:uppercase;font-size:11px;margin-bottom:14px}
+footer a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+.dot{margin:0 8px;color:var(--gold)}
+
+@media (max-width:560px){
+  h1{font-size:32px}
+  header.hero{padding-top:40px}
+  section.card{padding:22px 18px;border-radius:16px}
+  .row,.row3{grid-template-columns:1fr 1fr}
+  .row3 .full{grid-column:1/-1}
+  .yn{flex-direction:column;align-items:flex-start;gap:8px}
+}
+</style>
+</head>
+<body>
+<div class="bar"><i id="prog"></i></div>
+
+<div class="wrap">
+<header class="hero">
+  <div class="mono">MP</div>
+  <div class="eyebrow">Matevž Petavar · osebni trener</div>
+  <h1>Preden začneva</h1>
+  <p class="lead">Nekaj vprašanj, da bo tvoj trening od prvega dne narejen zate: za tvoje cilje, tvoje telo in tvoj urnik. Odgovori vidim samo jaz.</p>
+  <div class="meta"><span>približno 5 minut</span><span>7 kratkih sklopov</span></div>
+</header>
+
+<form id="f" novalidate>
+<input class="hp" type="text" name="_hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+<!-- 1 -->
+<section class="card">
+  <div class="sec-h"><span class="num">01</span><h2>O tebi</h2></div>
+  <p class="sec-sub">Da te lahko pokličem ali ti pišem pred prvim treningom.</p>
+  <div class="q"><label class="t" for="ime">Ime in priimek <span class="req">*</span></label><input id="ime" name="Ime in priimek" type="text" autocomplete="name" required></div>
+  <div class="q row">
+    <div><label class="t" for="mail">E-mail <span class="req">*</span></label><input id="mail" name="E-mail" type="email" autocomplete="email" required></div>
+    <div><label class="t" for="tel">Telefon</label><input id="tel" name="Telefon" type="tel" autocomplete="tel"></div>
+  </div>
+  <div class="q row3">
+    <div><label class="t" for="sta">Starost</label><input id="sta" name="Starost" type="number" inputmode="numeric" min="12" max="99"></div>
+    <div><label class="t" for="vis">Višina <small>(cm)</small></label><input id="vis" name="Višina (cm)" type="number" inputmode="numeric"></div>
+    <div class="full"><label class="t" for="tez">Teža <small>(kg, neobvezno)</small></label><input id="tez" name="Teža (kg)" type="number" inputmode="decimal" step="0.1"></div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="card">
+  <div class="sec-h"><span class="num">02</span><h2>Tvoj cilj</h2></div>
+  <p class="sec-sub">Najpomembnejši del. Iskreno, z lastnimi besedami.</p>
+  <div class="q"><span class="t">Kaj želiš doseči? <small>(izberi do 3)</small> <span class="req">*</span></span>
+    <div class="chips" data-max="3" data-req="Cilji">
+      <input type="checkbox" id="c1" name="Cilji" value="Izguba maščobe"><label for="c1">Izguba maščobe</label>
+      <input type="checkbox" id="c2" name="Cilji" value="Več mišic"><label for="c2">Več mišic</label>
+      <input type="checkbox" id="c3" name="Cilji" value="Večja moč"><label for="c3">Večja moč</label>
+      <input type="checkbox" id="c4" name="Cilji" value="Boljša kondicija"><label for="c4">Boljša kondicija</label>
+      <input type="checkbox" id="c5" name="Cilji" value="Brez bolečin, boljša drža"><label for="c5">Brez bolečin, boljša drža</label>
+      <input type="checkbox" id="c6" name="Cilji" value="Gibljivost"><label for="c6">Gibljivost</label>
+      <input type="checkbox" id="c7" name="Cilji" value="Priprava na šport ali dogodek"><label for="c7">Priprava na šport ali dogodek</label>
+      <input type="checkbox" id="c8" name="Cilji" value="Zdravje in dobro počutje"><label for="c8">Zdravje in dobro počutje</label>
+    </div>
+  </div>
+  <div class="q"><label class="t" for="zakaj">Kaj bi rad dosegel v naslednjih 3 mesecih in zakaj ravno zdaj?</label><textarea id="zakaj" name="Cilj v 3 mesecih in zakaj zdaj" placeholder="npr. »Rad bi spet brez bolečin tekel s sinom in izgubil 5 kg do poletja.«"></textarea></div>
+  <div class="q"><label class="t" for="ovira">Kaj te je do zdaj najbolj oviralo?</label><textarea id="ovira" name="Kaj je do zdaj oviralo" placeholder="čas, motivacija, poškodba, ne vem, kako …"></textarea></div>
+</section>
+
+<!-- 3 -->
+<section class="card">
+  <div class="sec-h"><span class="num">03</span><h2>Zdravje</h2></div>
+  <p class="sec-sub">Da bo trening varen. Če je kje »da«, spodaj na kratko pojasni.</p>
+  <div class="yn"><p>Ti je zdravnik kdaj rekel, da imaš težave s srcem ali visok krvni tlak?</p><div class="chips"><input type="radio" id="z1d" name="Srce ali krvni tlak" value="Da"><label for="z1d">Da</label><input type="radio" id="z1n" name="Srce ali krvni tlak" value="Ne"><label for="z1n">Ne</label></div></div>
+  <div class="yn"><p>Te pri naporu boli v prsih, se ti vrti ali si že kdaj izgubil zavest?</p><div class="chips"><input type="radio" id="z2d" name="Bolečina v prsih, vrtoglavica" value="Da"><label for="z2d">Da</label><input type="radio" id="z2n" name="Bolečina v prsih, vrtoglavica" value="Ne"><label for="z2n">Ne</label></div></div>
+  <div class="yn"><p>Imaš kronično bolezen (npr. sladkorna, astma, bolezen ščitnice)?</p><div class="chips"><input type="radio" id="z3d" name="Kronična bolezen" value="Da"><label for="z3d">Da</label><input type="radio" id="z3n" name="Kronična bolezen" value="Ne"><label for="z3n">Ne</label></div></div>
+  <div class="yn"><p>Redno jemlješ zdravila?</p><div class="chips"><input type="radio" id="z4d" name="Zdravila" value="Da"><label for="z4d">Da</label><input type="radio" id="z4n" name="Zdravila" value="Ne"><label for="z4n">Ne</label></div></div>
+  <div class="yn"><p>Si noseča ali si rodila v zadnjem letu?</p><div class="chips"><input type="radio" id="z5d" name="Nosečnost ali porod" value="Da"><label for="z5d">Da</label><input type="radio" id="z5n" name="Nosečnost ali porod" value="Ne"><label for="z5n">Ne</label><input type="radio" id="z5x" name="Nosečnost ali porod" value="Ne velja"><label for="z5x">Ne velja</label></div></div>
+  <div class="yn"><p>Ti je zdravnik kdaj odsvetoval telesno vadbo?</p><div class="chips"><input type="radio" id="z6d" name="Zdravnik odsvetoval vadbo" value="Da"><label for="z6d">Da</label><input type="radio" id="z6n" name="Zdravnik odsvetoval vadbo" value="Ne"><label for="z6n">Ne</label></div></div>
+  <div class="q hidden" id="zdr-pojasni"><label class="t" for="zp">Pojasni na kratko</label><textarea id="zp" name="Zdravje: pojasnilo" placeholder="kaj, od kdaj, katera zdravila …"></textarea></div>
+</section>
+
+<!-- 4 -->
+<section class="card">
+  <div class="sec-h"><span class="num">04</span><h2>Poškodbe in bolečine</h2></div>
+  <p class="sec-sub">Tudi drobnarije. Tako vem, kaj prilagoditi.</p>
+  <div class="q"><span class="t">Kje te trenutno kaj boli ali omejuje?</span>
+    <div class="chips" id="boli">
+      <input type="checkbox" id="b0" name="Bolečine" value="Nič"><label for="b0">Nič</label>
+      <input type="checkbox" id="b1" name="Bolečine" value="Vrat"><label for="b1">Vrat</label>
+      <input type="checkbox" id="b2" name="Bolečine" value="Ramena"><label for="b2">Ramena</label>
+      <input type="checkbox" id="b3" name="Bolečine" value="Komolci ali zapestja"><label for="b3">Komolci, zapestja</label>
+      <input type="checkbox" id="b4" name="Bolečine" value="Zgornji hrbet"><label for="b4">Zgornji hrbet</label>
+      <input type="checkbox" id="b5" name="Bolečine" value="Spodnji hrbet"><label for="b5">Spodnji hrbet</label>
+      <input type="checkbox" id="b6" name="Bolečine" value="Kolki"><label for="b6">Kolki</label>
+      <input type="checkbox" id="b7" name="Bolečine" value="Kolena"><label for="b7">Kolena</label>
+      <input type="checkbox" id="b8" name="Bolečine" value="Gležnji ali stopala"><label for="b8">Gležnji, stopala</label>
+    </div>
+  </div>
+  <div class="q"><label class="t" for="pos">Pretekle poškodbe ali operacije</label><textarea id="pos" name="Pretekle poškodbe ali operacije" placeholder="npr. »križna vez levo, operacija 2021, fizioterapija končana«"></textarea></div>
+</section>
+
+<!-- 5 -->
+<section class="card">
+  <div class="sec-h"><span class="num">05</span><h2>Izkušnje</h2></div>
+  <div class="q"><span class="t">Kako aktiven si zdaj?</span>
+    <div class="chips">
+      <input type="radio" id="a1" name="Trenutna aktivnost" value="Skoraj nič"><label for="a1">Skoraj nič</label>
+      <input type="radio" id="a2" name="Trenutna aktivnost" value="Občasno"><label for="a2">Občasno</label>
+      <input type="radio" id="a3" name="Trenutna aktivnost" value="1–2× na teden"><label for="a3">1–2× na teden</label>
+      <input type="radio" id="a4" name="Trenutna aktivnost" value="3× ali več na teden"><label for="a4">3× ali več</label>
+    </div>
+  </div>
+  <div class="q"><span class="t">Izkušnje s fitnesom</span>
+    <div class="chips">
+      <input type="radio" id="i1" name="Izkušnje s fitnesom" value="Začetnik"><label for="i1">Začetnik</label>
+      <input type="radio" id="i2" name="Izkušnje s fitnesom" value="Nekaj izkušenj"><label for="i2">Nekaj izkušenj</label>
+      <input type="radio" id="i3" name="Izkušnje s fitnesom" value="Izkušen, treniram leta"><label for="i3">Izkušen, treniram leta</label>
+    </div>
+  </div>
+  <div class="q"><label class="t" for="sport">Katere športe ali vadbe rad delaš (ali si jih)?</label><input id="sport" name="Športi in vadbe" type="text" placeholder="tek, kolo, nogomet, joga …"></div>
+</section>
+
+<!-- 6 -->
+<section class="card">
+  <div class="sec-h"><span class="num">06</span><h2>Čas in urnik</h2></div>
+  <div class="q"><span class="t">Koliko treningov z mano na teden si želiš? <span class="req">*</span></span>
+    <div class="chips" data-req="Treningov na teden">
+      <input type="radio" id="t1" name="Treningov na teden" value="1×"><label for="t1">1×</label>
+      <input type="radio" id="t2" name="Treningov na teden" value="2×"><label for="t2">2×</label>
+      <input type="radio" id="t3" name="Treningov na teden" value="3×"><label for="t3">3×</label>
+      <input type="radio" id="t4" name="Treningov na teden" value="4× ali več"><label for="t4">4× ali več</label>
+      <input type="radio" id="t5" name="Treningov na teden" value="Še ne vem, svetuj mi"><label for="t5">Svetuj mi</label>
+    </div>
+  </div>
+  <div class="q"><span class="t">Kateri dnevi ti ustrezajo?</span>
+    <div class="chips">
+      <input type="checkbox" id="d1" name="Dnevi" value="pon"><label for="d1">pon</label>
+      <input type="checkbox" id="d2" name="Dnevi" value="tor"><label for="d2">tor</label>
+      <input type="checkbox" id="d3" name="Dnevi" value="sre"><label for="d3">sre</label>
+      <input type="checkbox" id="d4" name="Dnevi" value="čet"><label for="d4">čet</label>
+      <input type="checkbox" id="d5" name="Dnevi" value="pet"><label for="d5">pet</label>
+      <input type="checkbox" id="d6" name="Dnevi" value="sob"><label for="d6">sob</label>
+      <input type="checkbox" id="d7" name="Dnevi" value="ned"><label for="d7">ned</label>
+    </div>
+  </div>
+  <div class="q"><span class="t">Ob kateri uri?</span>
+    <div class="chips">
+      <input type="checkbox" id="u1" name="Ura" value="Zgodaj zjutraj (6–8)"><label for="u1">Zgodaj zjutraj</label>
+      <input type="checkbox" id="u2" name="Ura" value="Dopoldne (8–12)"><label for="u2">Dopoldne</label>
+      <input type="checkbox" id="u3" name="Ura" value="Opoldne (12–15)"><label for="u3">Opoldne</label>
+      <input type="checkbox" id="u4" name="Ura" value="Popoldne (15–18)"><label for="u4">Popoldne</label>
+      <input type="checkbox" id="u5" name="Ura" value="Zvečer (18–21)"><label for="u5">Zvečer</label>
+    </div>
+  </div>
+  <div class="q"><span class="t">Kje bi raje treniral?</span>
+    <div class="chips">
+      <input type="radio" id="l1" name="Lokacija" value="Fitnes 4P, Stegne"><label for="l1">Fitnes 4P, Stegne</label>
+      <input type="radio" id="l2" name="Lokacija" value="Serenity Spa, InterContinental"><label for="l2">Serenity Spa, InterContinental</label>
+      <input type="radio" id="l3" name="Lokacija" value="Vseeno"><label for="l3">Vseeno</label>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="card">
+  <div class="sec-h"><span class="num">07</span><h2>Vsakdan</h2></div>
+  <p class="sec-sub">Trening je ena ura. Napredek naredi ostalih 23.</p>
+  <div class="q"><span class="t">Koliko ur spiš na noč?</span>
+    <div class="chips">
+      <input type="radio" id="s1" name="Spanje" value="Manj kot 6 ur"><label for="s1">Manj kot 6</label>
+      <input type="radio" id="s2" name="Spanje" value="6–7 ur"><label for="s2">6–7</label>
+      <input type="radio" id="s3" name="Spanje" value="7–8 ur"><label for="s3">7–8</label>
+      <input type="radio" id="s4" name="Spanje" value="Več kot 8 ur"><label for="s4">Več kot 8</label>
+    </div>
+  </div>
+  <div class="q"><span class="t">Koliko stresa imaš v zadnjem času?</span>
+    <div class="scale" id="stres"></div>
+    <div class="scale-ends"><span>skoraj nič</span><span>ogromno</span></div>
+  </div>
+  <div class="q"><span class="t">Tvoje delo je večinoma</span>
+    <div class="chips">
+      <input type="radio" id="w1" name="Delo" value="Sedeče"><label for="w1">Sedeče</label>
+      <input type="radio" id="w2" name="Delo" value="Stoje, veliko hoje"><label for="w2">Stoje, veliko hoje</label>
+      <input type="radio" id="w3" name="Delo" value="Fizično naporno"><label for="w3">Fizično naporno</label>
+    </div>
+  </div>
+  <div class="q"><span class="t">Kako bi opisal svojo prehrano?</span>
+    <div class="chips">
+      <input type="radio" id="p1" name="Prehrana" value="Neredna, jem, kar je pri roki"><label for="p1">Neredna</label>
+      <input type="radio" id="p2" name="Prehrana" value="Kar v redu"><label for="p2">Kar v redu</label>
+      <input type="radio" id="p3" name="Prehrana" value="Zelo pazim"><label for="p3">Zelo pazim</label>
+    </div>
+  </div>
+  <div class="q"><label class="t" for="vec">Še kaj, kar bi moral vedeti o tebi?</label><textarea id="vec" name="Še kaj" placeholder="kaj ti je všeč, česa ne maraš, pričakovanja …"></textarea></div>
+</section>
+
+<section class="card">
+  <label class="consent"><input type="checkbox" id="soglasje" name="Soglasje" value="Da"><span>Potrjujem, da so podatki resnični. Matevž jih uporabi samo za pripravo mojega treninga in jih ne deli z nikomer. <span class="req">*</span></span></label>
+  <button class="send" type="submit" id="send">Pošlji odgovore</button>
+  <div class="err" id="err" role="alert"></div>
+</section>
+</form>
+
+<section class="card done hidden" id="done">
+  <div class="mono">MP</div>
+  <h2>Hvala, prejel sem.</h2>
+  <p>Preberem pred najinim prvim treningom in se ti oglasim, če me bo kaj zanimalo. Se vidiva!</p>
+</section>
+
+<footer>
+  <div class="sig">Matevž Petavar</div>
+  <div class="role">Osebni trener</div>
+  <div>Fitnes 4P, Stegne<span class="dot">·</span>Serenity Spa, InterContinental Ljubljana</div>
+  <div style="margin-top:6px"><a href="https://www.instagram.com/mpetavar/" target="_blank" rel="noopener">@mpetavar</a></div>
+</footer>
+</div>
+
+<script>
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbwmyDU9qAHUsGhXjHzaQcljCXJdRK1ZBBOgb3IrxboWwxRGKepW3WWwntDim1TXuY7s/exec";
+const f = document.getElementById('f');
+
+// stress scale 1-10
+const st = document.getElementById('stres');
+for (let i = 1; i <= 10; i++) {
+  st.insertAdjacentHTML('beforeend', `<input type="radio" id="st${i}" name="Stres (1–10)" value="${i}"><label for="st${i}">${i}</label>`);
+}
+
+// max 3 goals
+document.querySelectorAll('[data-max]').forEach(g => {
+  const max = +g.dataset.max;
+  g.addEventListener('change', e => {
+    const on = g.querySelectorAll('input:checked');
+    if (on.length > max) e.target.checked = false;
+  });
+});
+
+// "Nič" excludes other pain areas
+const boli = document.getElementById('boli');
+boli.addEventListener('change', e => {
+  if (e.target.value === 'Nič' && e.target.checked) boli.querySelectorAll('input').forEach(i => { if (i !== e.target) i.checked = false; });
+  else if (e.target.checked) document.getElementById('b0').checked = false;
+});
+
+// health "Da" shows explanation
+function healthCheck() {
+  const anyYes = [...document.querySelectorAll('.yn input[value="Da"]')].some(i => i.checked);
+  document.getElementById('zdr-pojasni').classList.toggle('hidden', !anyYes);
+}
+document.querySelectorAll('.yn input').forEach(i => i.addEventListener('change', healthCheck));
+
+// progress
+const keys = ['Ime in priimek','E-mail','Cilji','Cilj v 3 mesecih in zakaj zdaj','Srce ali krvni tlak','Kronična bolezen','Bolečine','Trenutna aktivnost','Izkušnje s fitnesom','Treningov na teden','Dnevi','Ura','Spanje','Stres (1–10)','Delo','Prehrana','Soglasje'];
+function progress() {
+  const fd = new FormData(f);
+  const done = keys.filter(k => fd.getAll(k).some(v => String(v).trim())).length;
+  document.getElementById('prog').style.width = Math.round(done / keys.length * 100) + '%';
+}
+f.addEventListener('input', progress); f.addEventListener('change', progress);
+
+function collect() {
+  const fd = new FormData(f), out = {};
+  for (const [k, v] of fd.entries()) {
+    if (k === '_hp') continue;
+    const val = String(v).trim(); if (!val) continue;
+    out[k] = out[k] ? out[k] + ', ' + val : val;
+  }
+  return out;
+}
+
+f.addEventListener('submit', async e => {
+  e.preventDefault();
+  const err = document.getElementById('err'); err.textContent = '';
+  document.querySelectorAll('.invalid').forEach(x => x.classList.remove('invalid'));
+  const miss = [];
+  const ime = document.getElementById('ime'), mail = document.getElementById('mail');
+  if (!ime.value.trim()) { miss.push('ime'); ime.classList.add('invalid'); }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail.value.trim())) { miss.push('e-mail'); mail.classList.add('invalid'); }
+  document.querySelectorAll('[data-req]').forEach(g => { if (!g.querySelector('input:checked')) miss.push(g.dataset.req.toLowerCase()); });
+  if (!document.getElementById('soglasje').checked) miss.push('soglasje');
+  if (miss.length) { err.textContent = 'Manjka še: ' + miss.join(', ') + '.'; return; }
+  if (f._hp.value) return; // bot
+
+  const btn = document.getElementById('send');
+  btn.disabled = true; btn.textContent = 'Pošiljam …';
+  const data = collect();
+  data['Oddano'] = new Date().toLocaleString('sl-SI');
+  try {
+    await fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) });
+    f.classList.add('hidden');
+    document.querySelector('header.hero').classList.add('hidden');
+    document.getElementById('done').classList.remove('hidden');
+    document.getElementById('prog').style.width = '100%';
+    window.scrollTo({ top: 0 });
+  } catch (x) {
+    btn.disabled = false; btn.textContent = 'Pošlji odgovore';
+    err.textContent = 'Pošiljanje ni uspelo. Preveri povezavo in poskusi znova.';
+  }
+});
+</script>
+</body>
+</html>
