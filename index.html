@@ -11,51 +11,54 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f6f5f2; --card:#ffffff; --ink:#151514; --muted:#6f6d67; --line:#e3e1db;
-  --accent:#151514; --gold:#c8963e; --soft:#ecebe6; --err:#b3261e;
+  --bg:#1b1916; --card:#23201c; --card2:#2a2621; --ink:#f4eee3; --muted:#a69d8f; --line:#38332c;
+  --gold:#d4b47a; --gold2:#e8d2a4; --field:#1f1c19; --err:#e07a6c;
+  color-scheme:dark;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
-.wrap{max-width:680px;margin:0 auto;padding:0 20px}
-.bar{position:sticky;top:0;z-index:5;height:3px;background:var(--line)}
-.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .35s ease}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(900px 520px at 50% -180px,rgba(212,180,122,.16),transparent 70%),linear-gradient(180deg,#1f1c18 0,#1b1916 600px)}
+::selection{background:var(--gold);color:#1b1916}
+.wrap{max-width:660px;margin:0 auto;padding:0 20px}
+.bar{position:sticky;top:0;z-index:5;height:2px;background:var(--line)}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .35s ease}
 
-header.hero{padding:56px 0 28px}
-.mono{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border:1px solid var(--ink);border-radius:50%;font:600 15px Fraunces,serif;letter-spacing:.5px}
-.eyebrow{margin:22px 0 6px;font-size:12px;letter-spacing:2.4px;text-transform:uppercase;color:var(--muted)}
-h1{font:400 40px/1.1 Fraunces,serif;margin:0 0 14px;letter-spacing:-.5px}
-.lead{color:var(--muted);margin:0;max-width:520px}
-.meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px;font-size:13px;color:var(--muted)}
-.meta span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gold);margin-right:8px;vertical-align:middle}
+header.hero{padding:72px 0 40px}
+.mono{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border:1px solid var(--gold);color:var(--gold);border-radius:50%;font:600 15px Fraunces,serif;letter-spacing:.5px}
+.eyebrow{margin:26px 0 10px;font-size:11.5px;letter-spacing:3px;text-transform:uppercase;color:var(--gold)}
+h1{font:400 52px/1.02 Fraunces,serif;margin:0 0 16px;letter-spacing:-1px}
+.lead{color:var(--muted);margin:0;max-width:460px;font-size:16.5px}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
+.meta span{font-size:12.5px;color:var(--ink);border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 13px}
 
-section.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px 24px;margin:0 0 16px}
-.sec-h{display:flex;align-items:baseline;gap:12px;margin:0 0 4px}
-.num{font:600 13px Inter;color:var(--gold);letter-spacing:1px}
-h2{font:400 24px/1.2 Fraunces,serif;margin:0}
-.sec-sub{color:var(--muted);font-size:14px;margin:4px 0 18px}
+section.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:20px;padding:30px 26px;margin:0 0 14px;box-shadow:inset 0 1px 0 rgba(255,240,215,.05),0 24px 48px -28px rgba(0,0,0,.6)}
+.sec-h{display:flex;align-items:baseline;gap:14px;margin:0 0 2px}
+.num{font:500 12px Inter;color:var(--gold);letter-spacing:1.5px}
+h2{font:400 26px/1.2 Fraunces,serif;margin:0;letter-spacing:-.3px}
+.sec-sub{color:var(--muted);font-size:14px;margin:6px 0 4px}
 
-.q{margin:20px 0 0}
-.q:first-of-type{margin-top:8px}
-label.t,.t{display:block;font-weight:500;margin-bottom:8px}
+.q{margin:22px 0 0}
+label.t,.t{display:block;font-weight:500;font-size:15px;margin-bottom:10px}
 .t small{font-weight:400;color:var(--muted)}
 .req{color:var(--gold)}
 input[type=text],input[type=email],input[type=tel],input[type=number],textarea,select{
-  width:100%;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:13px 14px;outline:none;transition:border .2s,background .2s}
-textarea{min-height:92px;resize:vertical}
-input:focus,textarea:focus,select:focus{border-color:var(--ink);background:#fff}
+  width:100%;font:inherit;color:inherit;background:var(--field);border:1px solid var(--line);border-radius:12px;padding:13px 14px;outline:none;transition:border .2s,box-shadow .2s}
+input::placeholder,textarea::placeholder{color:#5c5953}
+textarea{min-height:88px;resize:vertical}
+input:focus,textarea:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,180,122,.16)}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
 
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips input{position:absolute;opacity:0;pointer-events:none}
-.chips label{cursor:pointer;user-select:none;padding:9px 15px;border:1px solid var(--line);border-radius:999px;font-size:14.5px;background:var(--bg);transition:all .15s}
-.chips label:hover{border-color:var(--muted)}
-.chips input:checked+label{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chips label{cursor:pointer;user-select:none;padding:9px 15px;border:1px solid var(--line);border-radius:999px;font-size:14.5px;background:var(--field);color:#cfcbc3;transition:all .15s}
+.chips label:hover{border-color:#4a4842;color:var(--ink)}
+.chips input:checked+label{background:var(--gold);color:#1b1916;border-color:var(--gold);font-weight:500}
 .chips input:focus-visible+label{outline:2px solid var(--gold);outline-offset:2px}
 
-.yn{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px 0;border-top:1px solid var(--soft)}
-.yn:first-of-type{border-top:0}
+.yn{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.sec-sub+.yn{margin-top:14px;border-top:0}
 .yn p{margin:0;font-size:15px}
 .yn .chips{flex-shrink:0;flex-wrap:nowrap}
 .yn .chips label{padding:7px 14px}
@@ -63,38 +66,61 @@ input:focus,textarea:focus,select:focus{border-color:var(--ink);background:#fff}
 
 .scale{display:flex;gap:6px}
 .scale input{position:absolute;opacity:0}
-.scale label{flex:1;text-align:center;padding:10px 0;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-size:14px;background:var(--bg)}
-.scale input:checked+label{background:var(--ink);color:#fff;border-color:var(--ink)}
-.scale-ends{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:6px}
+.scale label{flex:1;text-align:center;padding:10px 0;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-size:14px;background:var(--field);color:#cfcbc3;transition:all .15s}
+.scale label:hover{border-color:#4a4842}
+.scale input:checked+label{background:var(--gold);color:#1b1916;border-color:var(--gold);font-weight:500}
+.scale-ends{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:8px}
 
 .consent{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--muted)}
-.consent input{margin-top:3px;width:18px;height:18px;accent-color:var(--ink);flex-shrink:0}
+.consent input{margin-top:3px;width:18px;height:18px;accent-color:var(--gold);flex-shrink:0}
 
-button.send{width:100%;margin:8px 0 0;padding:17px;border:0;border-radius:14px;background:var(--ink);color:#fff;font:600 16px Inter;cursor:pointer;letter-spacing:.3px;transition:transform .1s,opacity .2s}
-button.send:hover{opacity:.9}
+button.send{width:100%;margin:20px 0 0;padding:18px;border:0;border-radius:14px;background:var(--gold);color:#1b1916;font:600 16px Inter;cursor:pointer;letter-spacing:.3px;transition:transform .1s,background .2s}
+button.send:hover{background:var(--gold2)}
 button.send:active{transform:scale(.99)}
 button.send[disabled]{opacity:.5;cursor:wait}
-.err{color:var(--err);font-size:14px;margin-top:10px;min-height:1px}
+.err{color:var(--err);font-size:14px;margin-top:12px;min-height:1px}
 .invalid{border-color:var(--err)!important}
 .hp{position:absolute;left:-9999px}
 
-.done{text-align:center;padding:48px 24px}
-.done h2{font-size:30px;margin:18px 0 10px}
-.done p{color:var(--muted);margin:0 auto;max-width:420px}
+.done{text-align:center;padding:56px 26px}
+.done h2{font-size:34px;margin:22px 0 10px}
+.done p{color:var(--muted);margin:0 auto;max-width:400px}
 
-footer{padding:28px 0 56px;text-align:center;color:var(--muted);font-size:13px}
-.sig{font:400 26px Fraunces,serif;color:var(--ink);margin-bottom:2px}
-.role{letter-spacing:2px;text-transform:uppercase;font-size:11px;margin-bottom:14px}
+footer{padding:36px 0 64px;text-align:center;color:var(--muted);font-size:13px}
+.sig{font:400 24px Fraunces,serif;color:var(--ink);margin-bottom:4px}
+.role{letter-spacing:3px;text-transform:uppercase;font-size:10.5px;color:var(--gold);margin-bottom:14px}
 footer a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
 .dot{margin:0 8px;color:var(--gold)}
 
+.step-top{display:flex;justify-content:space-between;align-items:center;margin:0 0 14px;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+.step-top b{color:var(--gold);font-weight:500}
+.dots{display:flex;gap:6px}
+.dots i{width:18px;height:2px;border-radius:2px;background:var(--line);transition:background .3s}
+.dots i.on{background:var(--gold)}
+form .card.step{display:none}
+form .card.step.active{display:block;animation:in .45s ease both}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.nav{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 0}
+.nav button{flex:1;padding:16px;border-radius:14px;font:600 15px Inter;cursor:pointer;letter-spacing:.3px;transition:background .2s,border .2s}
+.nav .back{flex:0 0 34%;background:transparent;color:var(--ink);border:1px solid var(--line)}
+.nav .back:hover{border-color:#4a4842}
+.nav .next{background:var(--gold);color:#1b1916;border:0}
+.nav .next:hover{background:var(--gold2)}
+.nav .err{flex-basis:100%;order:3;margin:2px 0 0}
+.profil{text-align:left;margin:28px 0 0;border-top:1px solid var(--line)}
+.profil div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.profil span{color:var(--muted)}
+.profil b{font-weight:500;text-align:right}
+a.cta{display:block;margin:26px 0 0;padding:18px;border-radius:14px;background:var(--gold);color:#1b1916;font:600 16px Inter;text-decoration:none;letter-spacing:.3px}
+a.cta:hover{background:var(--gold2)}
+.done .small{font-size:13px;margin-top:12px}
 @media (max-width:560px){
-  h1{font-size:32px}
-  header.hero{padding-top:40px}
-  section.card{padding:22px 18px;border-radius:16px}
+  h1{font-size:40px}
+  header.hero{padding-top:52px}
+  section.card{padding:24px 18px;border-radius:18px}
   .row,.row3{grid-template-columns:1fr 1fr}
   .row3 .full{grid-column:1/-1}
-  .yn{flex-direction:column;align-items:flex-start;gap:8px}
+  .yn{flex-direction:column;align-items:flex-start;gap:10px}
 }
 </style>
 </head>
@@ -106,17 +132,17 @@ footer a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--lin
   <div class="mono">MP</div>
   <div class="eyebrow">Matevž Petavar · osebni trener</div>
   <h1>Preden začneva</h1>
-  <p class="lead">Nekaj vprašanj, da bo tvoj trening od prvega dne narejen zate: za tvoje cilje, tvoje telo in tvoj urnik. Odgovori vidim samo jaz.</p>
-  <div class="meta"><span>približno 5 minut</span><span>7 kratkih sklopov</span></div>
+  <p class="lead">Da bo trening od prvega dne narejen zate. Odgovore vidim samo jaz.</p>
+  <div class="meta"><span>5 minut</span><span>7 sklopov</span><span>zaupno</span></div>
 </header>
 
 <form id="f" novalidate>
 <input class="hp" type="text" name="_hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="step-top"><span>Korak <b id="stn">01</b> / 07</span><span class="dots" id="dots"></span></div>
 
 <!-- 1 -->
-<section class="card">
+<section class="card step">
   <div class="sec-h"><span class="num">01</span><h2>O tebi</h2></div>
-  <p class="sec-sub">Da te lahko pokličem ali ti pišem pred prvim treningom.</p>
   <div class="q"><label class="t" for="ime">Ime in priimek <span class="req">*</span></label><input id="ime" name="Ime in priimek" type="text" autocomplete="name" required></div>
   <div class="q row">
     <div><label class="t" for="mail">E-mail <span class="req">*</span></label><input id="mail" name="E-mail" type="email" autocomplete="email" required></div>
@@ -130,9 +156,9 @@ footer a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--lin
 </section>
 
 <!-- 2 -->
-<section class="card">
+<section class="card step">
   <div class="sec-h"><span class="num">02</span><h2>Tvoj cilj</h2></div>
-  <p class="sec-sub">Najpomembnejši del. Iskreno, z lastnimi besedami.</p>
+  <p class="sec-sub">Najpomembnejši del.</p>
   <div class="q"><span class="t">Kaj želiš doseči? <small>(izberi do 3)</small> <span class="req">*</span></span>
     <div class="chips" data-max="3" data-req="Cilji">
       <input type="checkbox" id="c1" name="Cilji" value="Izguba maščobe"><label for="c1">Izguba maščobe</label>
@@ -145,28 +171,32 @@ footer a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--lin
       <input type="checkbox" id="c8" name="Cilji" value="Zdravje in dobro počutje"><label for="c8">Zdravje in dobro počutje</label>
     </div>
   </div>
-  <div class="q"><label class="t" for="zakaj">Kaj bi rad dosegel v naslednjih 3 mesecih in zakaj ravno zdaj?</label><textarea id="zakaj" name="Cilj v 3 mesecih in zakaj zdaj" placeholder="npr. »Rad bi spet brez bolečin tekel s sinom in izgubil 5 kg do poletja.«"></textarea></div>
-  <div class="q"><label class="t" for="ovira">Kaj te je do zdaj najbolj oviralo?</label><textarea id="ovira" name="Kaj je do zdaj oviralo" placeholder="čas, motivacija, poškodba, ne vem, kako …"></textarea></div>
+  <div class="q"><label class="t" for="zakaj">Cilj v naslednjih 3 mesecih in zakaj ravno zdaj?</label><textarea id="zakaj" name="Cilj v 3 mesecih in zakaj zdaj" placeholder="npr. »−5 kg do poletja in spet tek brez bolečin.«"></textarea></div>
+  <div class="q"><label class="t" for="ovira">Kaj te je do zdaj oviralo?</label><textarea id="ovira" name="Kaj je do zdaj oviralo" placeholder="čas, motivacija, poškodba …"></textarea></div>
+  <div class="q"><span class="t">Kako pripravljen si na spremembo?</span>
+    <div class="scale" data-scale="Pripravljenost (1–10)"></div>
+    <div class="scale-ends"><span>še razmišljam</span><span>gremo, takoj</span></div>
+  </div>
 </section>
 
 <!-- 3 -->
-<section class="card">
+<section class="card step">
   <div class="sec-h"><span class="num">03</span><h2>Zdravje</h2></div>
-  <p class="sec-sub">Da bo trening varen. Če je kje »da«, spodaj na kratko pojasni.</p>
-  <div class="yn"><p>Ti je zdravnik kdaj rekel, da imaš težave s srcem ali visok krvni tlak?</p><div class="chips"><input type="radio" id="z1d" name="Srce ali krvni tlak" value="Da"><label for="z1d">Da</label><input type="radio" id="z1n" name="Srce ali krvni tlak" value="Ne"><label for="z1n">Ne</label></div></div>
-  <div class="yn"><p>Te pri naporu boli v prsih, se ti vrti ali si že kdaj izgubil zavest?</p><div class="chips"><input type="radio" id="z2d" name="Bolečina v prsih, vrtoglavica" value="Da"><label for="z2d">Da</label><input type="radio" id="z2n" name="Bolečina v prsih, vrtoglavica" value="Ne"><label for="z2n">Ne</label></div></div>
-  <div class="yn"><p>Imaš kronično bolezen (npr. sladkorna, astma, bolezen ščitnice)?</p><div class="chips"><input type="radio" id="z3d" name="Kronična bolezen" value="Da"><label for="z3d">Da</label><input type="radio" id="z3n" name="Kronična bolezen" value="Ne"><label for="z3n">Ne</label></div></div>
+  <p class="sec-sub">Za varen trening. Pri »da« spodaj na kratko pojasni.</p>
+  <div class="yn"><p>Težave s srcem ali visok krvni tlak?</p><div class="chips"><input type="radio" id="z1d" name="Srce ali krvni tlak" value="Da"><label for="z1d">Da</label><input type="radio" id="z1n" name="Srce ali krvni tlak" value="Ne"><label for="z1n">Ne</label></div></div>
+  <div class="yn"><p>Bolečina v prsih, vrtoglavica ali izguba zavesti pri naporu?</p><div class="chips"><input type="radio" id="z2d" name="Bolečina v prsih, vrtoglavica" value="Da"><label for="z2d">Da</label><input type="radio" id="z2n" name="Bolečina v prsih, vrtoglavica" value="Ne"><label for="z2n">Ne</label></div></div>
+  <div class="yn"><p>Kronična bolezen (sladkorna, astma, ščitnica …)?</p><div class="chips"><input type="radio" id="z3d" name="Kronična bolezen" value="Da"><label for="z3d">Da</label><input type="radio" id="z3n" name="Kronična bolezen" value="Ne"><label for="z3n">Ne</label></div></div>
   <div class="yn"><p>Redno jemlješ zdravila?</p><div class="chips"><input type="radio" id="z4d" name="Zdravila" value="Da"><label for="z4d">Da</label><input type="radio" id="z4n" name="Zdravila" value="Ne"><label for="z4n">Ne</label></div></div>
-  <div class="yn"><p>Si noseča ali si rodila v zadnjem letu?</p><div class="chips"><input type="radio" id="z5d" name="Nosečnost ali porod" value="Da"><label for="z5d">Da</label><input type="radio" id="z5n" name="Nosečnost ali porod" value="Ne"><label for="z5n">Ne</label><input type="radio" id="z5x" name="Nosečnost ali porod" value="Ne velja"><label for="z5x">Ne velja</label></div></div>
-  <div class="yn"><p>Ti je zdravnik kdaj odsvetoval telesno vadbo?</p><div class="chips"><input type="radio" id="z6d" name="Zdravnik odsvetoval vadbo" value="Da"><label for="z6d">Da</label><input type="radio" id="z6n" name="Zdravnik odsvetoval vadbo" value="Ne"><label for="z6n">Ne</label></div></div>
-  <div class="q hidden" id="zdr-pojasni"><label class="t" for="zp">Pojasni na kratko</label><textarea id="zp" name="Zdravje: pojasnilo" placeholder="kaj, od kdaj, katera zdravila …"></textarea></div>
+  <div class="yn"><p>Nosečnost ali porod v zadnjem letu?</p><div class="chips"><input type="radio" id="z5d" name="Nosečnost ali porod" value="Da"><label for="z5d">Da</label><input type="radio" id="z5n" name="Nosečnost ali porod" value="Ne"><label for="z5n">Ne</label><input type="radio" id="z5x" name="Nosečnost ali porod" value="Ne velja"><label for="z5x">Ne velja</label></div></div>
+  <div class="yn"><p>Ti je zdravnik odsvetoval vadbo?</p><div class="chips"><input type="radio" id="z6d" name="Zdravnik odsvetoval vadbo" value="Da"><label for="z6d">Da</label><input type="radio" id="z6n" name="Zdravnik odsvetoval vadbo" value="Ne"><label for="z6n">Ne</label></div></div>
+  <div class="q hidden" id="zdr-pojasni"><label class="t" for="zp">Kratko pojasnilo</label><textarea id="zp" name="Zdravje: pojasnilo" placeholder="kaj, od kdaj, katera zdravila …"></textarea></div>
 </section>
 
 <!-- 4 -->
-<section class="card">
+<section class="card step">
   <div class="sec-h"><span class="num">04</span><h2>Poškodbe in bolečine</h2></div>
-  <p class="sec-sub">Tudi drobnarije. Tako vem, kaj prilagoditi.</p>
-  <div class="q"><span class="t">Kje te trenutno kaj boli ali omejuje?</span>
+  <p class="sec-sub">Tudi malenkosti.</p>
+  <div class="q"><span class="t">Kje te zdaj kaj boli ali omejuje?</span>
     <div class="chips" id="boli">
       <input type="checkbox" id="b0" name="Bolečine" value="Nič"><label for="b0">Nič</label>
       <input type="checkbox" id="b1" name="Bolečine" value="Vrat"><label for="b1">Vrat</label>
@@ -179,11 +209,11 @@ footer a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--lin
       <input type="checkbox" id="b8" name="Bolečine" value="Gležnji ali stopala"><label for="b8">Gležnji, stopala</label>
     </div>
   </div>
-  <div class="q"><label class="t" for="pos">Pretekle poškodbe ali operacije</label><textarea id="pos" name="Pretekle poškodbe ali operacije" placeholder="npr. »križna vez levo, operacija 2021, fizioterapija končana«"></textarea></div>
+  <div class="q"><label class="t" for="pos">Pretekle poškodbe ali operacije</label><textarea id="pos" name="Pretekle poškodbe ali operacije" placeholder="npr. »križna vez levo, operacija 2021«"></textarea></div>
 </section>
 
 <!-- 5 -->
-<section class="card">
+<section class="card step">
   <div class="sec-h"><span class="num">05</span><h2>Izkušnje</h2></div>
   <div class="q"><span class="t">Kako aktiven si zdaj?</span>
     <div class="chips">
@@ -200,13 +230,13 @@ footer a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--lin
       <input type="radio" id="i3" name="Izkušnje s fitnesom" value="Izkušen, treniram leta"><label for="i3">Izkušen, treniram leta</label>
     </div>
   </div>
-  <div class="q"><label class="t" for="sport">Katere športe ali vadbe rad delaš (ali si jih)?</label><input id="sport" name="Športi in vadbe" type="text" placeholder="tek, kolo, nogomet, joga …"></div>
+  <div class="q"><label class="t" for="sport">Športi, ki jih delaš ali si jih</label><input id="sport" name="Športi in vadbe" type="text" placeholder="tek, kolo, nogomet, joga …"></div>
 </section>
 
 <!-- 6 -->
-<section class="card">
+<section class="card step">
   <div class="sec-h"><span class="num">06</span><h2>Čas in urnik</h2></div>
-  <div class="q"><span class="t">Koliko treningov z mano na teden si želiš? <span class="req">*</span></span>
+  <div class="q"><span class="t">Treningov na teden <span class="req">*</span></span>
     <div class="chips" data-req="Treningov na teden">
       <input type="radio" id="t1" name="Treningov na teden" value="1×"><label for="t1">1×</label>
       <input type="radio" id="t2" name="Treningov na teden" value="2×"><label for="t2">2×</label>
@@ -215,7 +245,7 @@ footer a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--lin
       <input type="radio" id="t5" name="Treningov na teden" value="Še ne vem, svetuj mi"><label for="t5">Svetuj mi</label>
     </div>
   </div>
-  <div class="q"><span class="t">Kateri dnevi ti ustrezajo?</span>
+  <div class="q"><span class="t">Dnevi, ki ti ustrezajo</span>
     <div class="chips">
       <input type="checkbox" id="d1" name="Dnevi" value="pon"><label for="d1">pon</label>
       <input type="checkbox" id="d2" name="Dnevi" value="tor"><label for="d2">tor</label>
@@ -226,7 +256,7 @@ footer a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--lin
       <input type="checkbox" id="d7" name="Dnevi" value="ned"><label for="d7">ned</label>
     </div>
   </div>
-  <div class="q"><span class="t">Ob kateri uri?</span>
+  <div class="q"><span class="t">Ura</span>
     <div class="chips">
       <input type="checkbox" id="u1" name="Ura" value="Zgodaj zjutraj (6–8)"><label for="u1">Zgodaj zjutraj</label>
       <input type="checkbox" id="u2" name="Ura" value="Dopoldne (8–12)"><label for="u2">Dopoldne</label>
@@ -235,7 +265,7 @@ footer a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--lin
       <input type="checkbox" id="u5" name="Ura" value="Zvečer (18–21)"><label for="u5">Zvečer</label>
     </div>
   </div>
-  <div class="q"><span class="t">Kje bi raje treniral?</span>
+  <div class="q"><span class="t">Lokacija</span>
     <div class="chips">
       <input type="radio" id="l1" name="Lokacija" value="Fitnes 4P, Stegne"><label for="l1">Fitnes 4P, Stegne</label>
       <input type="radio" id="l2" name="Lokacija" value="Serenity Spa, InterContinental"><label for="l2">Serenity Spa, InterContinental</label>
@@ -245,10 +275,10 @@ footer a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--lin
 </section>
 
 <!-- 7 -->
-<section class="card">
+<section class="card step">
   <div class="sec-h"><span class="num">07</span><h2>Vsakdan</h2></div>
   <p class="sec-sub">Trening je ena ura. Napredek naredi ostalih 23.</p>
-  <div class="q"><span class="t">Koliko ur spiš na noč?</span>
+  <div class="q"><span class="t">Spanje <small>(ur na noč)</small></span>
     <div class="chips">
       <input type="radio" id="s1" name="Spanje" value="Manj kot 6 ur"><label for="s1">Manj kot 6</label>
       <input type="radio" id="s2" name="Spanje" value="6–7 ur"><label for="s2">6–7</label>
@@ -256,38 +286,41 @@ footer a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--lin
       <input type="radio" id="s4" name="Spanje" value="Več kot 8 ur"><label for="s4">Več kot 8</label>
     </div>
   </div>
-  <div class="q"><span class="t">Koliko stresa imaš v zadnjem času?</span>
-    <div class="scale" id="stres"></div>
+  <div class="q"><span class="t">Stres v zadnjem času</span>
+    <div class="scale" data-scale="Stres (1–10)"></div>
     <div class="scale-ends"><span>skoraj nič</span><span>ogromno</span></div>
   </div>
-  <div class="q"><span class="t">Tvoje delo je večinoma</span>
+  <div class="q"><span class="t">Delo je večinoma</span>
     <div class="chips">
       <input type="radio" id="w1" name="Delo" value="Sedeče"><label for="w1">Sedeče</label>
       <input type="radio" id="w2" name="Delo" value="Stoje, veliko hoje"><label for="w2">Stoje, veliko hoje</label>
       <input type="radio" id="w3" name="Delo" value="Fizično naporno"><label for="w3">Fizično naporno</label>
     </div>
   </div>
-  <div class="q"><span class="t">Kako bi opisal svojo prehrano?</span>
+  <div class="q"><span class="t">Prehrana</span>
     <div class="chips">
       <input type="radio" id="p1" name="Prehrana" value="Neredna, jem, kar je pri roki"><label for="p1">Neredna</label>
       <input type="radio" id="p2" name="Prehrana" value="Kar v redu"><label for="p2">Kar v redu</label>
       <input type="radio" id="p3" name="Prehrana" value="Zelo pazim"><label for="p3">Zelo pazim</label>
     </div>
   </div>
-  <div class="q"><label class="t" for="vec">Še kaj, kar bi moral vedeti o tebi?</label><textarea id="vec" name="Še kaj" placeholder="kaj ti je všeč, česa ne maraš, pričakovanja …"></textarea></div>
+  <div class="q"><label class="t" for="vec">Še kaj, kar moram vedeti?</label><textarea id="vec" name="Še kaj" placeholder="pričakovanja, kaj ti je všeč, česa ne maraš …"></textarea></div>
 </section>
 
-<section class="card">
-  <label class="consent"><input type="checkbox" id="soglasje" name="Soglasje" value="Da"><span>Potrjujem, da so podatki resnični. Matevž jih uporabi samo za pripravo mojega treninga in jih ne deli z nikomer. <span class="req">*</span></span></label>
+<section class="card hidden" id="final">
+  <label class="consent"><input type="checkbox" id="soglasje" name="Soglasje" value="Da"><span>Podatki so resnični. Uporabljeni bodo samo za pripravo mojega treninga. <span class="req">*</span></span></label>
   <button class="send" type="submit" id="send">Pošlji odgovore</button>
-  <div class="err" id="err" role="alert"></div>
 </section>
+<div class="nav"><button type="button" class="back" id="back">Nazaj</button><button type="button" class="next" id="next">Naprej</button><div class="err" id="err" role="alert"></div></div>
 </form>
 
 <section class="card done hidden" id="done">
   <div class="mono">MP</div>
-  <h2>Hvala, prejel sem.</h2>
-  <p>Preberem pred najinim prvim treningom in se ti oglasim, če me bo kaj zanimalo. Se vidiva!</p>
+  <h2 id="hvala">Hvala.</h2>
+  <p>Odgovore preberem pred prvim treningom. Tako sem te razumel:</p>
+  <div class="profil" id="profil"></div>
+  <a class="cta" href="https://ig.me/m/mpetavar" target="_blank" rel="noopener">Dogovoriva prvi termin</a>
+  <p class="small">Odpre se pogovor z mano na Instagramu.</p>
 </section>
 
 <footer>
@@ -302,11 +335,10 @@ footer a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--lin
 const ENDPOINT = "https://script.google.com/macros/s/AKfycbwmyDU9qAHUsGhXjHzaQcljCXJdRK1ZBBOgb3IrxboWwxRGKepW3WWwntDim1TXuY7s/exec";
 const f = document.getElementById('f');
 
-// stress scale 1-10
-const st = document.getElementById('stres');
-for (let i = 1; i <= 10; i++) {
-  st.insertAdjacentHTML('beforeend', `<input type="radio" id="st${i}" name="Stres (1–10)" value="${i}"><label for="st${i}">${i}</label>`);
-}
+// 1-10 scales
+document.querySelectorAll('[data-scale]').forEach((sc, n) => {
+  for (let i = 1; i <= 10; i++) sc.insertAdjacentHTML('beforeend', `<input type="radio" id="sc${n}_${i}" name="${sc.dataset.scale}" value="${i}"><label for="sc${n}_${i}">${i}</label>`);
+});
 
 // max 3 goals
 document.querySelectorAll('[data-max]').forEach(g => {
@@ -331,14 +363,42 @@ function healthCheck() {
 }
 document.querySelectorAll('.yn input').forEach(i => i.addEventListener('change', healthCheck));
 
-// progress
-const keys = ['Ime in priimek','E-mail','Cilji','Cilj v 3 mesecih in zakaj zdaj','Srce ali krvni tlak','Kronična bolezen','Bolečine','Trenutna aktivnost','Izkušnje s fitnesom','Treningov na teden','Dnevi','Ura','Spanje','Stres (1–10)','Delo','Prehrana','Soglasje'];
-function progress() {
-  const fd = new FormData(f);
-  const done = keys.filter(k => fd.getAll(k).some(v => String(v).trim())).length;
-  document.getElementById('prog').style.width = Math.round(done / keys.length * 100) + '%';
+// steps
+const steps = [...f.querySelectorAll('.card.step')], N = steps.length;
+const dots = document.getElementById('dots'); steps.forEach(() => dots.insertAdjacentHTML('beforeend', '<i></i>'));
+const hero = document.querySelector('header.hero'), err = document.getElementById('err');
+let cur = 0;
+function missing(i) {
+  const m = [], sec = steps[i];
+  sec.querySelectorAll('.invalid').forEach(x => x.classList.remove('invalid'));
+  if (i === 0) {
+    const ime = document.getElementById('ime'), mail = document.getElementById('mail');
+    if (!ime.value.trim()) { m.push('ime'); ime.classList.add('invalid'); }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail.value.trim())) { m.push('e-mail'); mail.classList.add('invalid'); }
+  }
+  sec.querySelectorAll('[data-req]').forEach(g => { if (!g.querySelector('input:checked')) m.push(g.dataset.req.toLowerCase()); });
+  return m;
 }
-f.addEventListener('input', progress); f.addEventListener('change', progress);
+function show(i) {
+  cur = i; err.textContent = '';
+  steps.forEach((s, k) => s.classList.toggle('active', k === i));
+  const last = i === N - 1;
+  document.getElementById('final').classList.toggle('hidden', !last);
+  document.getElementById('next').classList.toggle('hidden', last);
+  document.getElementById('back').classList.toggle('hidden', i === 0);
+  hero.classList.toggle('hidden', i !== 0);
+  document.getElementById('stn').textContent = String(i + 1).padStart(2, '0');
+  [...dots.children].forEach((d, k) => d.classList.toggle('on', k <= i));
+  document.getElementById('prog').style.width = Math.round(i / N * 100) + '%';
+  if (i) window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+document.getElementById('next').addEventListener('click', () => {
+  const m = missing(cur);
+  if (m.length) { err.textContent = 'Manjka še: ' + m.join(', ') + '.'; return; }
+  show(cur + 1);
+});
+document.getElementById('back').addEventListener('click', () => show(cur - 1));
+show(0);
 
 function collect() {
   const fd = new FormData(f), out = {};
@@ -352,13 +412,10 @@ function collect() {
 
 f.addEventListener('submit', async e => {
   e.preventDefault();
-  const err = document.getElementById('err'); err.textContent = '';
-  document.querySelectorAll('.invalid').forEach(x => x.classList.remove('invalid'));
+  if (cur < N - 1) { document.getElementById('next').click(); return; }
+  err.textContent = '';
+  for (let i = 0; i < N; i++) { if (missing(i).length) { show(i); err.textContent = 'Manjka še: ' + missing(i).join(', ') + '.'; return; } }
   const miss = [];
-  const ime = document.getElementById('ime'), mail = document.getElementById('mail');
-  if (!ime.value.trim()) { miss.push('ime'); ime.classList.add('invalid'); }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail.value.trim())) { miss.push('e-mail'); mail.classList.add('invalid'); }
-  document.querySelectorAll('[data-req]').forEach(g => { if (!g.querySelector('input:checked')) miss.push(g.dataset.req.toLowerCase()); });
   if (!document.getElementById('soglasje').checked) miss.push('soglasje');
   if (miss.length) { err.textContent = 'Manjka še: ' + miss.join(', ') + '.'; return; }
   if (f._hp.value) return; // bot
@@ -370,7 +427,11 @@ f.addEventListener('submit', async e => {
   try {
     await fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) });
     f.classList.add('hidden');
-    document.querySelector('header.hero').classList.add('hidden');
+    hero.classList.add('hidden');
+    const ime1 = (data['Ime in priimek'] || '').split(' ')[0];
+    if (ime1) document.getElementById('hvala').textContent = 'Hvala, ' + ime1 + '.';
+    const rows = [['Cilji','Cilji'],['Pripravljenost (1–10)','Pripravljenost'],['Treningov na teden','Treningov na teden'],['Dnevi','Dnevi'],['Ura','Ura'],['Lokacija','Lokacija']];
+    document.getElementById('profil').innerHTML = rows.filter(([k]) => data[k]).map(([k, l]) => `<div><span>${l}</span><b>${String(data[k]).replace(/[<>&]/g, '')}${k.startsWith('Pripr') ? ' / 10' : ''}</b></div>`).join('');
     document.getElementById('done').classList.remove('hidden');
     document.getElementById('prog').style.width = '100%';
     window.scrollTo({ top: 0 });
